@@ -289,3 +289,31 @@ input[type="range"] {
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
 }
+
+/* =========================================================
+   RESPALDO NATIVO PARA TELÉFONOS (SI TAILWIND TARDA O FALLA)
+   ========================================================= */
+.slide {
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+}
+
+.slide.slide-active {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    visibility: visible !important;
+}
+
+/* Garantiza que los elementos animados siempre terminen visibles en móvil */
+.slide.slide-active .anim-element {
+    opacity: 1;
+}
+
+/* Colores y tamaño del logo principal si el CDN no ha cargado */
+.slide:first-child h1 {
+    font-size: clamp(2.6rem, 11vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+}

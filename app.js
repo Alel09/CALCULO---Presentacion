@@ -583,9 +583,9 @@ window.addEventListener('resize', () => {
 });
 
 // ============================================================================
-// 7. INICIALIZACIÓN
+// 7. INICIALIZACIÓN ROBUSTA PARA MÓVILES
 // ============================================================================
-window.addEventListener('load', () => {
+function renderizarTodoElMatematico() {
     if (window.renderMathInElement) {
         renderMathInElement(document.body, {
             delimiters: [
@@ -596,5 +596,23 @@ window.addEventListener('load', () => {
         });
     }
     aplicarFormulaPrincipalEnTodo();
+}
+
+function esperarLibreriasYArrancar(intentos = 0) {
+    if (window.katex && window.renderMathInElement) {
+        renderizarTodoElMatematico();
+        updateSlides();
+    } else if (intentos < 25) {
+        // Reintenta cada 200 ms (hasta 5 segundos) si la red móvil va lenta
+        setTimeout(() => esperarLibreriasYArrancar(intentos + 1), 200);
+    } else {
+        // Arranca aunque no haya internet
+        aplicarFormulaPrincipalEnTodo();
+        updateSlides();
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
     updateSlides();
+    esperarLibreriasYArrancar();
 });
