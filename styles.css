@@ -1,0 +1,291 @@
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(156, 163, 175, 0.4);
+    border-radius: 3px;
+}
+
+:fullscreen body,
+:-webkit-full-screen body {
+    width: 100vw;
+    height: 100vh;
+}
+
+body.pseudo-fullscreen {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9999;
+}
+
+/* ANIMACIONES DE ENTRADA */
+.anim-element {
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+.slide-active .anim-fade-in {
+    animation: fadeIn 0.7s ease forwards;
+}
+
+.slide-active .anim-slide-up {
+    animation: slideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.slide-active .anim-slide-left {
+    animation: slideLeft 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.slide-active .anim-slide-right {
+    animation: slideRight 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.slide-active .anim-pop-in {
+    animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.delay-1 { animation-delay: 0.15s !important; }
+.delay-2 { animation-delay: 0.30s !important; }
+.delay-3 { animation-delay: 0.45s !important; }
+.delay-4 { animation-delay: 0.60s !important; }
+.delay-5 { animation-delay: 0.75s !important; }
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideLeft {
+    from { opacity: 0; transform: translateX(35px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideRight {
+    from { opacity: 0; transform: translateX(-35px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes popIn {
+    from { opacity: 0; transform: scale(0.88); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* TARJETA 3D FLOTANTE Y POSICIONES POR DIAPOSITIVA */
+.perspective-container {
+    perspective: 1200px;
+}
+
+#floatingPortraitWrapper {
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+
+/* Escritorio: izquierda en slide 2, derecha en slide 3, centro en ECG */
+.portrait-pos-left {
+    transform: translate(-25vw, 0px) scale(1);
+}
+
+.portrait-pos-right {
+    transform: translate(25vw, 0px) scale(1);
+}
+
+.portrait-pos-center {
+    transform: translate(0px, -10px) scale(0.95);
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform-style: preserve-3d;
+}
+
+.flip-card-inner.is-flipped {
+    transform: rotateY(180deg);
+}
+
+.flip-face {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 1.5rem;
+    overflow: hidden;
+}
+
+.flip-face-back {
+    transform: rotateY(180deg);
+}
+
+/* NEÓN */
+.neon-red-box {
+    box-shadow: 0 0 15px rgba(255, 23, 68, 0.7), inset 0 0 12px rgba(255, 23, 68, 0.4);
+    border-color: #ff1744;
+}
+
+.neon-red-text {
+    color: #ff1744;
+    text-shadow: 0 0 8px rgba(255, 23, 68, 0.9), 0 0 20px rgba(255, 23, 68, 0.6);
+}
+
+/* CORAZÓN DE FONDO */
+@keyframes heartBeatBg {
+    0%, 100% { transform: scale(1); opacity: 0.14; }
+    14% { transform: scale(1.18); opacity: 0.28; }
+    28% { transform: scale(1.04); opacity: 0.16; }
+    42% { transform: scale(1.14); opacity: 0.25; }
+    70% { transform: scale(1); opacity: 0.14; }
+}
+
+.animate-heartbeat-bg {
+    animation: heartBeatBg 1.3s infinite ease-in-out;
+}
+
+.search-bar-shadow {
+    box-shadow: 0 1px 6px rgba(32, 33, 36, 0.18);
+    transition: box-shadow 0.2s ease;
+}
+
+.search-bar-shadow:hover,
+.search-bar-shadow:focus-within {
+    box-shadow: 0 2px 10px rgba(32, 33, 36, 0.28);
+}
+
+.katex {
+    font-size: 1.08em;
+}
+
+.katex-display {
+    margin: 0.3em 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    max-width: 100%;
+}
+
+.katex-display > .katex {
+    font-size: clamp(0.8rem, 2.6vw, 1.1rem);
+}
+
+.step-badge {
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+/* RESPONSIVO */
+html {
+    height: 100%;
+}
+
+body#appBody {
+    height: 100vh;
+    height: 100dvh;
+    width: 100%;
+}
+
+.slide.items-center {
+    align-items: safe center;
+}
+
+.slide.justify-center {
+    justify-content: safe center;
+}
+
+.slide h1 {
+    font-size: clamp(1.9rem, 6vw, 4rem);
+}
+
+.slide h2 {
+    font-size: clamp(1.4rem, 3.6vw, 2.4rem);
+}
+
+@media (max-width: 767px) {
+    #topHeader,
+    #bottomFooter {
+        padding: 0.5rem 0.75rem;
+    }
+
+    #headerQueryText {
+        font-size: 0.7rem;
+    }
+
+    #bottomFooter button {
+        padding: 0.45rem 0.8rem;
+        font-size: 0.75rem;
+    }
+
+    #floatingPortraitWrapper {
+        width: 11.5rem;
+        height: 14rem;
+    }
+
+    /* En móvil la tarjeta sube arriba del texto en slides 2 y 3 para no taparlo */
+    .portrait-pos-left,
+    .portrait-pos-right {
+        transform: translate(0px, -145px) scale(0.76);
+    }
+
+    #deathBadge {
+        padding: 0.4rem 0.75rem;
+    }
+}
+
+@media (max-width: 1023px) {
+    div:has(> #calculusCanvas) {
+        min-height: min(60vh, 420px);
+    }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+    #topHeader,
+    #bottomFooter {
+        padding-block: 0.25rem;
+    }
+
+    #floatingPortraitWrapper {
+        width: 9rem;
+        height: 11rem;
+    }
+
+    #deathBadge {
+        transform-origin: top center;
+        scale: 0.8;
+    }
+
+    .slide h1 {
+        font-size: 1.6rem;
+    }
+
+    .slide h2 {
+        font-size: 1.2rem;
+    }
+}
+
+button,
+input[type="range"] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
