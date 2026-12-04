@@ -17,10 +17,10 @@ const MODELO_ECG = {
 // 1. CONSTANTES Y ESTADO DE NAVEGACIÓN
 // ============================================================================
 const ECG_SLIDE = 3;
-const SLIDE_EJEMPLO = 6;
-const SLIDE_EVALUACION = 7;
-const SLIDE_OTROS_EJEMPLOS = 8;
-const SLIDE_CORAZON_MUERTO = 9;
+const SLIDE_EJEMPLO = 7;
+const SLIDE_EVALUACION = 8;
+const SLIDE_OTROS_EJEMPLOS = 9;
+const SLIDE_CORAZON_MUERTO = 10;
 
 let currentSlide = 0;
 const slides = document.querySelectorAll('.slide');
@@ -30,6 +30,7 @@ const slideQueries = [
     "srinivasa ramanujan nacimiento estudios 1887 erode kumbakonam cambridge",
     "srinivasa ramanujan aportes logros 3900 resultados pi 1729 royal society",
     "muerte 26 de abril de 1920 monitoreo cardíaco H(t)",
+    "planteamiento del problema alteración cardíaca actividad eléctrica",
     "el cálculo en el funcionamiento del corazón",
     "función senoidal general F(t) = A(Sin(B(t-C))) + D presión arterial",
     "ejemplo frecuencia cardiaca promedio 30 sen(5π/2 x) + 110 puntos críticos",
@@ -44,13 +45,14 @@ const slideTitles = [
     "2. Ramanujan: Nacimiento y estudios",
     "3. Ramanujan: Aportes y logros",
     "4. Ramanujan: Muerte y monitor ECG",
-    "5. Portada: El Cálculo en el Funcionamiento del Corazón",
-    "6. Inicio: Función senoidal general",
-    "7. Ejemplo: Frecuencia cardiaca promedio y puntos críticos",
-    "8. Evaluación de f(x) y gráfica con puntos",
-    "9. Otros ejemplos: Corazón acelerado y lento",
-    "10. Un corazón muerto",
-    "11. Conclusión"
+    "5. Planteamiento del problema",
+    "6. Portada: El Cálculo en el Funcionamiento del Corazón",
+    "7. Inicio: Función senoidal general",
+    "8. Ejemplo: Frecuencia cardiaca promedio y puntos críticos",
+    "9. Evaluación de f(x) y gráfica con puntos",
+    "10. Otros ejemplos: Corazón acelerado y lento",
+    "11. Un corazón muerto",
+    "12. Conclusión"
 ];
 
 // ============================================================================
